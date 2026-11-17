@@ -1,0 +1,164 @@
+---
+import { Image, getImage } from "astro:assets";
+import { type Photo, formatDate, describe, slugify } from "../lib/photos";
+
+interface Props {
+  photos: Photo[];
+  showSpecies?: boolean;
+}
+const { photos, showSpecies = true } = Astro.props;
+
+const items = await Promise.all(
+  photos.map(async (p) => {
+    const full = await getImage({ src: p.image, width: Math.min(2000, p.image.width), format: "webp" });
+    const name = p.species.join(" and ");
+    return {
+      p,
+      name,
+      full: full.src,
+      alt: p.title ? `${name}: ${p.title}` : name,
+      meta: [formatDate(p.date, "long"), describe(p)].filter(Boolean).join(", "),
+      speciesHref: `/species/${slugify(p.species[0])}/`,
+    };
+  }),
+);
+---
+
+<ul class="grid" role="list">
+  {
+    items.map(({ p, name, full, alt, meta, speciesHref }) => (
+      <li id={`p-${p.id}`}>
+        <button
+          type="button"
+          class="open"
+          data-id={p.id}
+          data-full={full}
+          data-alt={alt}
+          data-name={name}
+          data-title={p.title ?? ""}
+          data-caption={p.caption ?? ""}
+          data-meta={meta}
+          data-href={speciesHref}
+          aria-label={`View larger: ${alt}`}
+        >
+          <Image
+            src={p.image}
+            alt={alt}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 960px) 380px, (min-width: 600px) 45vw, 92vw"
+            loading="lazy"
+          />
+        </button>
+        <p class="cap">
+          {showSpecies ? <a href={speciesHref}>{name}</a> : p.title && <span>{p.title}</span>}
+          <span class="meta-line">{formatDate(p.date)}</span>
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<dialog class="lightbox" aria-label="Photo viewer">
+  <div class="frame">
+    <img alt="" />
+  </div>
+  <div class="info">
+    <div>
+      <h2><a class="lb-name" href="/"></a></h2>
+      <p class="lb-title"></p>
+      <p class="lb-caption"></p>
+      <p class="meta-line lb-meta"></p>
+    </div>
+    <div class="controls">
+      <button type="button" class="prev">Previous</button>
+      <button type="button" class="next">Next</button>
+      <button type="button" class="close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .grid { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: 1.25rem; }
+  .grid li { break-inside: avoid; margin-bottom: 1.75rem; scroll-margin-top: 2rem; }
+  .open { display: block; width: 100%; padding: 0; border: 0; background: #d9e2db; cursor: zoom-in; border-radius: 4px; overflow: hidden; }
+  .open :global(img) { width: 100%; transition: opacity 0.2s; }
+  .open:hover :global(img) { opacity: 0.92; }
+  .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0.5rem 0 0; font-size: 1rem; }
+  .cap a { color: inherit; text-decoration: none; font-weight: 600; }
+  .cap a:hover { text-decoration: underline; }
+
+  .lightbox {
+    width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0;
+    background: #0b1714; color: #e4eee9;
+    display: none; flex-direction: column;
+  }
+  .lightbox[open] { display: flex; }
+  .lightbox::backdrop { background: #0b1714; }
+  .frame { flex: 1; min-height: 0; display: grid; place-items: center; padding: max(1rem, env(safe-area-inset-top, 0px)) 1rem 0; }
+  .frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .info {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap;
+    padding: 1rem 1.5rem max(1.25rem, env(safe-area-inset-bottom, 0px));
+    width: min(1200px, 100%); margin-inline: auto;
+  }
+  .info h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+  .info h2 a { color: inherit; text-decoration: none; }
+  .info h2 a:hover { text-decoration: underline; }
+  .info p { margin: 0.25rem 0 0; max-width: 60ch; }
+  .lb-title { font-style: italic; }
+  .lb-meta { color: #9db3ab; }
+  .controls { display: flex; gap: 0.5rem; }
+  .controls button {
+    font-size: 0.95rem; font-weight: 600; color: #e4eee9; background: transparent;
+    border: 1px solid #3c5650; border-radius: 999px; padding: 0.5rem 1rem; cursor: pointer;
+  }
+  .controls button:hover { border-color: #7db8e8; }
+  p:empty { display: none; }
+
+  @media (prefers-color-scheme: dark) {
+    .open { background: #172a25; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .open :global(img) { transition: none; }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("dialog.lightbox")!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("button.open")];
+  const img = dialog.querySelector("img")!;
+  const nameLink = dialog.querySelector<HTMLAnchorElement>(".lb-name")!;
+  const set = (sel: string, value: string) => (dialog.querySelector(sel)!.textContent = value);
+  let index = 0;
+
+  function show(i: number) {
+    index = (i + buttons.length) % buttons.length;
+    const d = buttons[index].dataset;
+    img.src = d.full!;
+    img.alt = d.alt!;
+    nameLink.textContent = d.name!;
+    nameLink.href = d.href!;
+    set(".lb-title", d.title!);
+    set(".lb-caption", d.caption!);
+    set(".lb-meta", d.meta!);
+    history.replaceState(null, "", `#p-${d.id}`);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  buttons.forEach((b, i) => b.addEventListener("click", () => show(i)));
+  dialog.querySelector(".prev")!.addEventListener("click", () => show(index - 1));
+  dialog.querySelector(".next")!.addEventListener("click", () => show(index + 1));
+  dialog.querySelector(".close")!.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
+  });
+  dialog.addEventListener("close", () => {
+    history.replaceState(null, "", location.pathname);
+    buttons[index]?.focus();
+  });
+
+  // A shared link like /#p-2026-11-14-pale-headed-rosella-c4d72bde opens that photo.
+  const start = buttons.findIndex((b) => location.hash === `#p-${b.dataset.id}`);
+  if (start >= 0) show(start);
+</script>

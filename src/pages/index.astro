@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PhotoGrid from "../components/PhotoGrid.astro";
+import { photos, lifeListCount, formatDate, slugify } from "../lib/photos";
+
+const [latest, ...rest] = photos;
+---
+
+<Base>
+  {
+    latest ? (
+      <>
+        <figure class="hero">
+          <a href={`/species/${slugify(latest.species[0])}/`} class="hero-img">
+            <Image
+              src={latest.image}
+              alt={latest.title ? `${latest.species.join(" and ")}: ${latest.title}` : latest.species.join(" and ")}
+              widths={[800, 1200, 1800, 2400]}
+              sizes="(min-width: 1240px) 1200px, 96vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </a>
+          <figcaption>
+            <h1>{latest.species.join(" and ")}</h1>
+            <div class="hero-notes">
+              {latest.title && <p class="title">{latest.title}</p>}
+              {latest.caption && <p>{latest.caption}</p>}
+              <p class="meta-line">
+                Latest photo, {formatDate(latest.date, "long")}. {lifeListCount} species on the{" "}
+                <a href="/life-list/">life list</a> so far.
+              </p>
+            </div>
+          </figcaption>
+        </figure>
+        {rest.length > 0 && (
+          <section aria-labelledby="earlier">
+            <h2 id="earlier" class="section-title">Earlier photos</h2>
+            <PhotoGrid photos={rest} />
+          </section>
+        )}
+      </>
+    ) : (
+      <section class="empty">
+        <h1>No photos yet</h1>
+        <p>Export photos into the inbox folder, run <code>npm run ingest</code>, then rebuild the site.</p>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .hero { margin: 0 0 4.5rem; }
+  .hero-img { display: block; border-radius: 4px; overflow: hidden; background: #d9e2db; }
+  .hero-img :global(img) { width: 100%; max-height: 78vh; object-fit: cover; }
+  figcaption {
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: end;
+    margin-top: 1.25rem;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: 800; font-stretch: 75%;
+    letter-spacing: -0.02em; line-height: 0.92;
+  }
+  .hero-notes p { margin: 0 0 0.35rem; max-width: 46ch; }
+  .title { font-style: italic; font-size: 1.15rem; }
+  .section-title { font-size: 1.75rem; margin-bottom: 1.5rem; }
+  .empty { padding-block: 6rem; max-width: 40ch; }
+  .empty h1 { font-size: 3rem; margin-bottom: 1rem; }
+  @media (max-width: 720px) {
+    figcaption { grid-template-columns: 1fr; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .hero-img { background: #172a25; }
+  }
+</style>

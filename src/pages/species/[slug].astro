@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import PhotoGrid from "../../components/PhotoGrid.astro";
+import { species, formatDate, type Species } from "../../lib/photos";
+
+export function getStaticPaths() {
+  return species.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Species };
+const count = s.photos.length === 1 ? "1 photo" : `${s.photos.length} photos`;
+---
+
+<Base title={s.name} description={`${count} of the ${s.name}.`}>
+  <p class="back meta-line"><a href="/life-list/">Life list</a></p>
+  <header class="intro">
+    <h1>{s.name}</h1>
+    <p class="muted">
+      {s.lifeNumber ? `Number ${s.lifeNumber} on the life list, first photographed ${formatDate(s.firstSeen, "long")}. ` : ""}{count}.
+    </p>
+  </header>
+  <PhotoGrid photos={s.photos} showSpecies={false} />
+</Base>
+
+<style>
+  .back { margin: 0 0 0.75rem; }
+  .intro { margin-bottom: 2.5rem; max-width: 60ch; }
+  h1 { font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; line-height: 0.92; }
+  .intro p { margin: 1rem 0 0; font-size: 1.1rem; }
+</style>

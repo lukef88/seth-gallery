@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { species, lifeListCount, formatDate } from "../lib/photos";
+
+const listed = species.filter((s) => s.lifeNumber);
+const unidentified = species.find((s) => !s.lifeNumber);
+---
+
+<Base title="Life list" description={`${lifeListCount} bird species photographed so far.`}>
+  <header class="intro">
+    <h1>Life list</h1>
+    <p class="muted">
+      Every species photographed so far, numbered in the order they were first seen.
+      {lifeListCount === 1 ? "One species" : `${lifeListCount} species`} and counting.
+    </p>
+  </header>
+
+  <ol class="life" role="list">
+    {
+      listed.map((s) => {
+        const cover = s.photos[0];
+        return (
+          <li>
+            <a href={`/species/${s.slug}/`}>
+              <span class="num" aria-hidden="true">{s.lifeNumber}</span>
+              <Image src={cover.image} alt="" widths={[160, 320]} sizes="96px" class="thumb" />
+              <span class="name">{s.name}</span>
+              <span class="meta-line when">
+                First seen {formatDate(s.firstSeen)}, {s.photos.length} {s.photos.length === 1 ? "photo" : "photos"}
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ol>
+
+  {
+    unidentified && (
+      <p class="muted unid">
+        <a href={`/species/${unidentified.slug}/`}>{unidentified.photos.length} unidentified</a> still waiting for a name.
+      </p>
+    )
+  }
+</Base>
+
+<style>
+  .intro { margin-bottom: 3rem; max-width: 56ch; }
+  .intro h1 { font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; line-height: 0.92; }
+  .intro p { margin: 1rem 0 0; font-size: 1.15rem; }
+  .life { list-style: none; margin: 0; padding: 0; border-top: 1px solid #c5d1c8; }
+  .life li { border-bottom: 1px solid #c5d1c8; }
+  .life a {
+    display: grid; grid-template-columns: 4.5rem 96px minmax(0, 1fr) auto; align-items: center; gap: 1.25rem;
+    padding-block: 0.9rem; color: inherit; text-decoration: none;
+  }
+  .life a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  .num {
+    font-size: 2.75rem; font-weight: 800; font-stretch: 75%; line-height: 1; color: #1b6ca8;
+    font-variant-numeric: tabular-nums; text-align: right;
+  }
+  .life :global(.thumb) { width: 96px; height: 72px; object-fit: cover; border-radius: 3px; }
+  .name { font-family: "Bricolage Grotesque Variable", system-ui, sans-serif; font-size: 1.4rem; font-weight: 650; letter-spacing: -0.015em; }
+  .unid { margin-top: 2rem; }
+  @media (max-width: 640px) {
+    .life a { grid-template-columns: 3rem 72px minmax(0, 1fr); gap: 0.4rem 0.9rem; }
+    .life :global(.thumb) { width: 72px; height: 56px; grid-row: span 2; }
+    .num { font-size: 2rem; grid-row: span 2; }
+    .name { font-size: 1.15rem; }
+    .when { grid-column: 3; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .life, .life li { border-color: #2a403a; }
+    .num { color: #7db8e8; }
+  }
+</style>

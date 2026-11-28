@@ -84,6 +84,20 @@
     "height": 1643
   },
   {
+    "id": "2026-11-21-plumed-whistling-duck-4fe40a3b",
+    "hash": "4fe40a3b",
+    "file": "2026-11-21-plumed-whistling-duck-4fe40a3b.jpg",
+    "species": [
+      "Plumed Whistling Duck"
+    ],
+    "date": "2026-11-21",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "200mm, f/6.3, 1/1600s, ISO 500",
+    "width": 2400,
+    "height": 1516
+  },
+  {
     "id": "2026-10-21-chestnut-breasted-munia-4ebedaf6",
     "hash": "4ebedaf6",
     "file": "2026-10-21-chestnut-breasted-munia-4ebedaf6.jpg",
@@ -236,5 +250,33 @@
     "settings": "200mm, f/5.6, 1/2500s, ISO 800",
     "width": 2400,
     "height": 1600
+  },
+  {
+    "id": "2026-05-14-brahminy-kite-093fa804",
+    "hash": "093fa804",
+    "file": "2026-05-14-brahminy-kite-093fa804.jpg",
+    "species": [
+      "Brahminy Kite"
+    ],
+    "date": "2026-05-14",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "200mm, f/5, 1/3200s, ISO 800",
+    "width": 2192,
+    "height": 1527
+  },
+  {
+    "id": "2026-04-05-black-kite-beff6b00",
+    "hash": "beff6b00",
+    "file": "2026-04-05-black-kite-beff6b00.jpg",
+    "species": [
+      "Black Kite"
+    ],
+    "date": "2026-04-05",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "190mm, f/5, 1/1000s, ISO 640",
+    "width": 2400,
+    "height": 1618
   }
 ]

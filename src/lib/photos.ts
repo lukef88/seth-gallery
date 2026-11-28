@@ -1,5 +1,6 @@
 import type { ImageMetadata } from "astro";
 import raw from "../data/photos.json";
+import config from "../../gallery.config.json";
 
 export interface Photo {
   id: string;
@@ -20,6 +21,8 @@ export interface Species {
   photos: Photo[];
   firstSeen: string;
   lifeNumber?: number;
+  /** Not a bird: listed under "Other Species" and left out of the numbering. */
+  other?: boolean;
 }
 
 const modules = import.meta.glob<{ default: ImageMetadata }>("../photos/*.jpg", { eager: true });
@@ -49,8 +52,14 @@ for (const photo of photos) {
 export const species: Species[] = [...bySlug.values()].sort(
   (a, b) => a.firstSeen.localeCompare(b.firstSeen) || a.name.localeCompare(b.name),
 );
+// Non-bird species named in gallery.config.json get their own unnumbered section.
+const otherSlugs = new Set((config.otherSpecies ?? []).map(slugify));
 let n = 0;
-for (const s of species) if (s.slug !== "unidentified") s.lifeNumber = ++n;
+for (const s of species) {
+  if (s.slug === "unidentified") continue;
+  if (otherSlugs.has(s.slug)) s.other = true;
+  else s.lifeNumber = ++n;
+}
 
 export const lifeListCount = n;
 

@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import { formatDate, type Species } from "../lib/photos";
+
+interface Props {
+  s: Species;
+}
+const { s } = Astro.props;
+const cover = s.photos[0];
+---
+
+<li>
+  <a href={`/species/${s.slug}/`}>
+    <span class="num" aria-hidden="true">{s.lifeNumber}</span>
+    <Image src={cover.image} alt="" widths={[160, 320]} sizes="96px" class="thumb" />
+    <span class="name">{s.name}</span>
+    <span class="meta-line when">
+      First seen {formatDate(s.firstSeen)}, {s.photos.length} {s.photos.length === 1 ? "photo" : "photos"}
+    </span>
+  </a>
+</li>
+
+<style>
+  li { border-bottom: 1px solid #c5d1c8; }
+  a {
+    display: grid; grid-template-columns: 4.5rem 96px minmax(0, 1fr) auto; align-items: center; gap: 1.25rem;
+    padding-block: 0.9rem; color: inherit; text-decoration: none;
+  }
+  a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+  .num {
+    font-size: 2.75rem; font-weight: 600; line-height: 1; color: #1b6ca8;
+    font-variant-numeric: tabular-nums; text-align: right;
+  }
+  .thumb { width: 96px; height: 72px; object-fit: cover; border-radius: 3px; }
+  .name { font-size: 1.3rem; font-weight: 700; }
+  @media (max-width: 640px) {
+    a { grid-template-columns: 3rem 72px minmax(0, 1fr); gap: 0.4rem 0.9rem; }
+    .thumb { width: 72px; height: 56px; grid-row: span 2; }
+    .num { font-size: 2rem; grid-row: span 2; }
+    .name { font-size: 1.15rem; }
+    .when { grid-column: 3; }
+  }
+  @media (prefers-color-scheme: dark) {
+    li { border-color: #2a403a; }
+    .num { color: #7db8e8; }
+  }
+</style>

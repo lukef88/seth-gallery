@@ -2,7 +2,16 @@
   "siteName": "Seth Farrugia - Wildlife Photographer",
   "tagline": "Capturing natural beauty",
   "speciesParentKeyword": "Birds",
-  "ignoreKeywords": ["Birds", "Bird", "Wildlife", "Nature", "Favourite"],
+  "ignoreKeywords": [
+    "Birds",
+    "Bird",
+    "Wildlife",
+    "Nature",
+    "Favourite"
+  ],
+  "otherSpecies": [
+    "Water Dragon"
+  ],
   "maxLongEdge": 2400,
   "jpegQuality": 85
 }

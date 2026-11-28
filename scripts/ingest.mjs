@@ -29,6 +29,14 @@ const parent = config.speciesParentKeyword.toLowerCase();
 const slugify = (s) =>
   s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+// Many models already start with the brand ("Canon EOS 80D"), so only add the make when it is missing.
+const cameraName = (make, model) => {
+  const mk = String(make ?? "").trim(), md = String(model ?? "").trim();
+  if (!md) return mk || undefined;
+  const brand = mk.split(/\s+/)[0];
+  return !mk || md.toLowerCase().startsWith(brand.toLowerCase()) ? md : `${mk} ${md}`;
+};
+
 const asArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
 // XMP language alternatives come back as { lang, value } or arrays of them.
@@ -121,7 +129,7 @@ for (const name of files) {
     title: text(meta.title) ?? text(meta.ObjectName),
     caption: text(meta.description) ?? text(meta.Caption) ?? text(meta.ImageDescription),
     date,
-    camera: [meta.Make, meta.Model].filter(Boolean).join(" ").trim() || undefined,
+    camera: cameraName(meta.Make, meta.Model),
     lens: meta.LensModel,
     settings: settingsFrom(meta),
     width: info.width,

@@ -47,7 +47,7 @@ const unidentified = species.find((s) => !s.lifeNumber);
 
 <style>
   .intro { margin-bottom: 3rem; max-width: 56ch; }
-  .intro h1 { font-size: clamp(2.75rem, 8vw, 6.5rem); font-weight: 800; font-stretch: 75%; letter-spacing: -0.02em; line-height: 0.92; }
+  .intro h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1; }
   .intro p { margin: 1rem 0 0; font-size: 1.15rem; }
   .life { list-style: none; margin: 0; padding: 0; border-top: 1px solid #c5d1c8; }
   .life li { border-bottom: 1px solid #c5d1c8; }
@@ -57,11 +57,11 @@ const unidentified = species.find((s) => !s.lifeNumber);
   }
   .life a:hover .name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
   .num {
-    font-size: 2.75rem; font-weight: 800; font-stretch: 75%; line-height: 1; color: #1b6ca8;
+    font-size: 2.75rem; font-weight: 600; line-height: 1; color: #1b6ca8;
     font-variant-numeric: tabular-nums; text-align: right;
   }
   .life :global(.thumb) { width: 96px; height: 72px; object-fit: cover; border-radius: 3px; }
-  .name { font-family: "Bricolage Grotesque Variable", system-ui, sans-serif; font-size: 1.4rem; font-weight: 650; letter-spacing: -0.015em; }
+  .name { font-size: 1.3rem; font-weight: 700; }
   .unid { margin-top: 2rem; }
   @media (max-width: 640px) {
     .life a { grid-template-columns: 3rem 72px minmax(0, 1fr); gap: 0.4rem 0.9rem; }

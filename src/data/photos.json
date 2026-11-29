@@ -1,5 +1,33 @@
 [
   {
+    "id": "2026-11-29-osprey-07aaccb5",
+    "hash": "07aaccb5",
+    "file": "2026-11-29-osprey-07aaccb5.jpg",
+    "species": [
+      "Osprey"
+    ],
+    "date": "2026-11-29",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "200mm, f/6.3, 1/2500s, ISO 500",
+    "width": 2400,
+    "height": 1503
+  },
+  {
+    "id": "2026-11-29-osprey-facc0f03",
+    "hash": "facc0f03",
+    "file": "2026-11-29-osprey-facc0f03.jpg",
+    "species": [
+      "Osprey"
+    ],
+    "date": "2026-11-29",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "200mm, f/6.3, 1/2500s, ISO 500",
+    "width": 2400,
+    "height": 1632
+  },
+  {
     "id": "2026-11-28-eastern-cattle-egret-e6937085",
     "hash": "e6937085",
     "file": "2026-11-28-eastern-cattle-egret-e6937085.jpg",

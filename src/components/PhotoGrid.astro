@@ -137,6 +137,8 @@ const items = await Promise.all(
     index = (i + buttons.length) % buttons.length;
     const d = buttons[index].dataset;
     img.src = d.full!;
+    // Until the new photo has loaded the <img> keeps painting the previous one, so hide it meanwhile.
+    img.style.visibility = img.complete ? "" : "hidden";
     img.alt = d.alt!;
     nameLink.textContent = d.name!;
     nameLink.href = d.href!;
@@ -148,6 +150,10 @@ const items = await Promise.all(
     // Load the neighbouring photos in the background so Previous and Next feel instant.
     for (const j of [index - 1, index + 1]) new Image().src = buttons[(j + buttons.length) % buttons.length].dataset.full!;
   }
+
+  const reveal = () => (img.style.visibility = "");
+  img.addEventListener("load", reveal);
+  img.addEventListener("error", reveal);
 
   buttons.forEach((b, i) => b.addEventListener("click", () => show(i)));
   dialog.querySelector(".prev")!.addEventListener("click", () => show(index - 1));

@@ -1,5 +1,19 @@
 [
   {
+    "id": "2026-12-29-rainbow-lorikeet-aaf51384",
+    "hash": "aaf51384",
+    "file": "2026-12-29-rainbow-lorikeet-aaf51384.jpg",
+    "species": [
+      "Rainbow lorikeet"
+    ],
+    "date": "2026-12-29",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "200mm, f/6.3, 1/1000s, ISO 500",
+    "width": 2400,
+    "height": 1605
+  },
+  {
     "id": "2026-12-02-oriental-dollarbird-2ad996a6",
     "hash": "2ad996a6",
     "file": "2026-12-02-oriental-dollarbird-2ad996a6.jpg",
@@ -294,6 +308,20 @@
     "height": 1517
   },
   {
+    "id": "2026-08-29-welcome-swallow-35a08558",
+    "hash": "35a08558",
+    "file": "2026-08-29-welcome-swallow-35a08558.jpg",
+    "species": [
+      "Welcome Swallow"
+    ],
+    "date": "2026-08-29",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "200mm, f/5.6, 1/800s, ISO 640",
+    "width": 2400,
+    "height": 1517
+  },
+  {
     "id": "2026-08-26-laughing-kookaburra-d3e267a5",
     "hash": "d3e267a5",
     "file": "2026-08-26-laughing-kookaburra-d3e267a5.jpg",
@@ -378,6 +406,20 @@
     "height": 1574
   },
   {
+    "id": "2026-07-22-willie-wagtail-42c549b6",
+    "hash": "42c549b6",
+    "file": "2026-07-22-willie-wagtail-42c549b6.jpg",
+    "species": [
+      "Willie Wagtail"
+    ],
+    "date": "2026-07-22",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "200mm, f/5.6, 1/1000s, ISO 1250",
+    "width": 2400,
+    "height": 1600
+  },
+  {
     "id": "2026-07-22-willie-wagtail-e245163d",
     "hash": "e245163d",
     "file": "2026-07-22-willie-wagtail-e245163d.jpg",
@@ -390,6 +432,20 @@
     "settings": "200mm, f/5.6, 1/1000s, ISO 1250",
     "width": 2400,
     "height": 1600
+  },
+  {
+    "id": "2026-06-17-little-shrikethrush-0aaca338",
+    "hash": "0aaca338",
+    "file": "2026-06-17-little-shrikethrush-0aaca338.jpg",
+    "species": [
+      "Little Shrikethrush"
+    ],
+    "date": "2026-06-17",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "200mm, f/8, 1/2000s, ISO 800",
+    "width": 2400,
+    "height": 1570
   },
   {
     "id": "2026-06-17-little-shrikethrush-d8569fc1",

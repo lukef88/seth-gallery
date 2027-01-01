@@ -1,5 +1,19 @@
 [
   {
+    "id": "2027-01-01-brown-honeyeater-aa944e5b",
+    "hash": "aa944e5b",
+    "file": "2027-01-01-brown-honeyeater-aa944e5b.jpg",
+    "species": [
+      "Brown Honeyeater"
+    ],
+    "date": "2027-01-01",
+    "camera": "Canon EOS 80D",
+    "lens": "EF70-200mm f/2.8L USM",
+    "settings": "200mm, f/6.3, 1/1000s, ISO 500",
+    "width": 2400,
+    "height": 1457
+  },
+  {
     "id": "2026-12-29-rainbow-lorikeet-aaf51384",
     "hash": "aaf51384",
     "file": "2026-12-29-rainbow-lorikeet-aaf51384.jpg",
